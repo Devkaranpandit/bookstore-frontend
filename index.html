@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookByte Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-modal">
+    <div class="login-box">
+        <h2 id="formTitle">Login</h2>
+
+        <label class="input-label">Username</label>
+        <input id="username" type="text" placeholder="Enter username">
+
+        <label class="input-label">Password</label>
+        <input id="password" type="password" placeholder="Enter password">
+
+        <button id="submitBtn" class="login-btn" type="button">Login</button>
+
+        <p class="login-extra">
+            <span id="toggleForm">Don't have an account? Sign up</span>
+        </p>
+
+        <button id="closeLogin">✕</button>
+    </div>
+</div>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="logo">BookByte</div>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#deals">Deals</a></li>
+        </ul>
+    </nav>
+
+    <div class="header-icons">
+        <button id="accountBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="white" viewBox="0 0 24 24">
+                <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"/>
+            </svg>
+        </button>
+        <button id="cartBtn">
+            🛒 <span id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<!-- CART SIDEBAR -->
+<div id="cartSidebar" class="cart-sidebar">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="cartTotal">0</span></h3>
+    <button id="checkoutBtn">Checkout</button>
+    <button id="closeCart">Close</button>
+</div>
+
+<main class="main-body">
+
+    <!-- SEARCH + FILTER -->
+    <div class="top-bar">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search books, authors...">
+        </div>
+
+        <div class="filters">
+            <button onclick="filterBooks('all')">All</button>
+            <button onclick="filterBooks('fiction')">Fiction</button>
+            <button onclick="filterBooks('classic')">Classic</button>
+            <button onclick="filterBooks('fantasy')">Fantasy</button>
+        </div>
+    </div>
+
+    <h2>All Books</h2>
+
+    <div class="book-cards">
+
+        <!-- BOOK -->
+        <div class="book-card" data-category="classic">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81OthjkJBuL.jpg">
+            <div class="book-info">
+                <h3>The Great Gatsby</h3>
+                <p>F. Scott Fitzgerald</p>
+                <p class="rating">⭐⭐⭐⭐☆</p>
+                <p class="price">₹299</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+        <div class="book-card" data-category="fiction">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81drfTT9ZfL.jpg">
+            <div class="book-info">
+                <h3>Atomic Habits</h3>
+                <p>James Clear</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹450</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="book-card" data-category="fiction">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/71aFt4+OTOL.jpg">
+            <div class="book-info">
+                <h3>Rich Dad Poor Dad</h3>
+                <p>Robert Kiyosaki</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹399</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="book-card" data-category="fiction">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81bsw6fnUiL.jpg">
+            <div class="book-info">
+                <h3>The Psychology of Money</h3>
+                <p>Morgan Housel</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹420</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="book-card" data-category="fantasy">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/91uwocAMtSL.jpg">
+            <div class="book-info">
+                <h3>Game of Thrones</h3>
+                <p>George R.R. Martin</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹550</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="book-card" data-category="classic">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/71tbalAHYCL.jpg">
+            <div class="book-info">
+                <h3>Moby Dick</h3>
+                <p>Herman Melville</p>
+                <p class="rating">⭐⭐⭐⭐☆</p>
+                <p class="price">₹300</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="book-card" data-category="classic">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81af+MCATTL.jpg">
+            <div class="book-info">
+                <h3>War and Peace</h3>
+                <p>Leo Tolstoy</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹600</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+        <div class="book-card" data-category="fiction">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/71kxa1-0mfL.jpg">
+            <div class="book-info">
+                <h3>1984</h3>
+                <p>George Orwell</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹349</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="classic">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81gepf1eMqL.jpg">
+            <div class="book-info">
+                <h3>To Kill a Mockingbird</h3>
+                <p>Harper Lee</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹399</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="classic">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/91bYsX41DVL.jpg">
+            <div class="book-info">
+                <h3>Pride and Prejudice</h3>
+                <p>Jane Austen</p>
+                <p class="rating">⭐⭐⭐⭐☆</p>
+                <p class="price">₹279</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="fiction">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81wgcld4wxL.jpg">
+            <div class="book-info">
+                <h3>The Catcher in the Rye</h3>
+                <p>J.D. Salinger</p>
+                <p class="rating">⭐⭐⭐⭐☆</p>
+                <p class="price">₹320</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="fiction">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/71UwSHSZRnS.jpg">
+            <div class="book-info">
+                <h3>The Alchemist</h3>
+                <p>Paulo Coelho</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹350</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="fantasy">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/81YOuOGFCJL.jpg">
+            <div class="book-info">
+                <h3>Harry Potter</h3>
+                <p>J.K. Rowling</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹499</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="book-card" data-category="fantasy">
+            <img src="https://images-na.ssl-images-amazon.com/images/I/91HHqVTAJQL.jpg">
+            <div class="book-info">
+                <h3>The Hobbit</h3>
+                <p>J.R.R. Tolkien</p>
+                <p class="rating">⭐⭐⭐⭐⭐</p>
+                <p class="price">₹450</p>
+                <button class="buy-button">Buy</button>
+                <button class="cart-button">Add to Cart</button>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <p>© 2026 BookByte</p>
+</footer>
+
+<script src="index.js"></script>
+</body>
+</html>
